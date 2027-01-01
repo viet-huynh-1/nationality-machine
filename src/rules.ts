@@ -1,0 +1,296 @@
+/**
+ * The settled list of 34 rules, each with its section and a link to the law.
+ * `coded` says whether the engine applies the rule yet.
+ */
+export interface Rule {
+  number: number;
+  title: string;
+  provision: string;
+  url: string;
+  /** Automatic, a choice someone had to make, or resting on foreign law. */
+  type: "automatic" | "choice" | "foreign-law";
+  coded: boolean;
+}
+
+export const RULES: readonly Rule[] = [
+  {
+    number: 1,
+    title: "Birth in Hong Kong, 1949 to 1982",
+    provision: "1948 Act s.4",
+    url: "https://www.legislation.gov.uk/ukpga/Geo6/11-12/56/section/4/enacted",
+    type: "automatic",
+    coded: true,
+  },
+  {
+    number: 2,
+    title: "Two exceptions to birth",
+    provision: "1948 Act s.4 proviso",
+    url: "https://www.legislation.gov.uk/ukpga/Geo6/11-12/56/section/4/enacted",
+    type: "automatic",
+    coded: true,
+  },
+  {
+    number: 3,
+    title: "Descent from the father",
+    provision: "1948 Act s.5(1)",
+    url: "https://www.legislation.gov.uk/ukpga/Geo6/11-12/56/section/5/enacted",
+    type: "automatic",
+    coded: false,
+  },
+  {
+    number: 4,
+    title: "Limit on a second generation abroad",
+    provision: "1948 Act s.5(1) proviso",
+    url: "https://www.legislation.gov.uk/ukpga/Geo6/11-12/56/section/5/enacted",
+    type: "foreign-law",
+    coded: false,
+  },
+  {
+    number: 5,
+    title: "Born in Hong Kong before 1949",
+    provision: "1948 Act s.12(1)(a)",
+    url: "https://www.legislation.gov.uk/ukpga/Geo6/11-12/56/section/12/enacted",
+    type: "automatic",
+    coded: false,
+  },
+  {
+    number: 6,
+    title: "Father qualified before 1949",
+    provision: "1948 Act s.12(2)",
+    url: "https://www.legislation.gov.uk/ukpga/Geo6/11-12/56/section/12/enacted",
+    type: "automatic",
+    coded: false,
+  },
+  {
+    number: 7,
+    title: "Wife before 1949",
+    provision: "1948 Act s.12(5)",
+    url: "https://www.legislation.gov.uk/ukpga/Geo6/11-12/56/section/12/enacted",
+    type: "automatic",
+    coded: false,
+  },
+  {
+    number: 8,
+    title: "Naturalised in Hong Kong",
+    provision: "1948 Act s.10",
+    url: "https://www.legislation.gov.uk/ukpga/Geo6/11-12/56/section/10/enacted",
+    type: "choice",
+    coded: false,
+  },
+  {
+    number: 9,
+    title: "Registered in Hong Kong",
+    provision: "1948 Act ss.6(2) and 7(1)",
+    url: "https://www.legislation.gov.uk/ukpga/Geo6/11-12/56/section/6/enacted",
+    type: "choice",
+    coded: false,
+  },
+  {
+    number: 10,
+    title: "British citizen through right of abode in the UK",
+    provision: "1981 Act s.11(1)",
+    url: "https://www.legislation.gov.uk/ukpga/1981/61/section/11/enacted",
+    type: "automatic",
+    coded: false,
+  },
+  {
+    number: 11,
+    title: "Hong Kong birth, naturalisation or registration",
+    provision: "1981 Act s.23(1)(a)",
+    url: "https://www.legislation.gov.uk/ukpga/1981/61/section/23/enacted",
+    type: "automatic",
+    coded: true,
+  },
+  {
+    number: 12,
+    title: "Parent or grandparent link",
+    provision: "1981 Act s.23(1)(b)",
+    url: "https://www.legislation.gov.uk/ukpga/1981/61/section/23/enacted",
+    type: "automatic",
+    coded: false,
+  },
+  {
+    number: 13,
+    title: "Wife or former wife",
+    provision: "1981 Act s.23(1)(c)",
+    url: "https://www.legislation.gov.uk/ukpga/1981/61/section/23/enacted",
+    type: "automatic",
+    coded: false,
+  },
+  {
+    number: 14,
+    title: "Everyone left over",
+    provision: "1981 Act s.26",
+    url: "https://www.legislation.gov.uk/ukpga/1981/61/section/26/enacted",
+    type: "automatic",
+    coded: false,
+  },
+  {
+    number: 15,
+    title: "Birth in Hong Kong from 1983",
+    provision: "1981 Act s.15(1)",
+    url: "https://www.legislation.gov.uk/ukpga/1981/61/section/15/enacted",
+    type: "automatic",
+    coded: true,
+  },
+  {
+    number: 16,
+    title: "Registration as a child, or after age ten",
+    provision: "1981 Act s.15(3) and (4)",
+    url: "https://www.legislation.gov.uk/ukpga/1981/61/section/15/enacted",
+    type: "choice",
+    coded: false,
+  },
+  {
+    number: 17,
+    title: "Birth outside Hong Kong from 1983",
+    provision: "1981 Act s.16(1)",
+    url: "https://www.legislation.gov.uk/ukpga/1981/61/section/16/enacted",
+    type: "automatic",
+    coded: false,
+  },
+  {
+    number: 18,
+    title: "What counts as a Hong Kong connection",
+    provision: "1986 Order art. 2(1)",
+    url: "https://www.legislation.gov.uk/uksi/1986/948/article/2/made",
+    type: "automatic",
+    coded: false,
+  },
+  {
+    number: 19,
+    title: "Limit for births from 1983",
+    provision: "1986 Order art. 2(3)",
+    url: "https://www.legislation.gov.uk/uksi/1986/948/article/2/made",
+    type: "automatic",
+    coded: false,
+  },
+  {
+    number: 20,
+    title: "British National (Overseas) on application",
+    provision: "1986 Order art. 4(2), with 1993 Order art. 2",
+    url: "https://www.legislation.gov.uk/uksi/1986/948/article/4/made",
+    type: "choice",
+    coded: false,
+  },
+  {
+    number: 21,
+    title: "Loss of British Dependent Territories citizenship",
+    provision: "1986 Order art. 3",
+    url: "https://www.legislation.gov.uk/uksi/1986/948/article/3/made",
+    type: "automatic",
+    coded: false,
+  },
+  {
+    number: 22,
+    title: "British Overseas citizen if left stateless",
+    provision: "1986 Order art. 6(1)",
+    url: "https://www.legislation.gov.uk/uksi/1986/948/article/6/made",
+    type: "foreign-law",
+    coded: false,
+  },
+  {
+    number: 23,
+    title: "Child born stateless from 1 July 1997",
+    provision: "1986 Order art. 6(2)",
+    url: "https://www.legislation.gov.uk/uksi/1986/948/article/6/made",
+    type: "foreign-law",
+    coded: false,
+  },
+  {
+    number: 24,
+    title: "The 50,000 scheme",
+    provision: "1990 Act ss.1(1) and 2(2)",
+    url: "https://www.legislation.gov.uk/ukpga/1990/34/section/1/enacted",
+    type: "choice",
+    coded: false,
+  },
+  {
+    number: 25,
+    title: "BDTCs with no other nationality",
+    provision: "1997 Act s.1(2)",
+    url: "https://www.legislation.gov.uk/ukpga/1997/20/section/1/enacted",
+    type: "foreign-law",
+    coded: false,
+  },
+  {
+    number: 26,
+    title: "Other British statuses, and later births or changes",
+    provision: "1997 Act s.1(3) to (5)",
+    url: "https://www.legislation.gov.uk/ukpga/1997/20/section/1/enacted",
+    type: "foreign-law",
+    coded: false,
+  },
+  {
+    number: 27,
+    title: "Hong Kong residents of Chinese descent",
+    provision: "1996 explanations, item 1",
+    url: "https://www.immd.gov.hk/eng/residents/immigration/chinese/law.html",
+    type: "automatic",
+    coded: false,
+  },
+  {
+    number: 28,
+    title: "Birth to a Chinese parent",
+    provision: "1980 Nationality Law arts. 4 and 5",
+    url: "https://www.immd.gov.hk/eng/residents/immigration/chinese/law.html",
+    type: "automatic",
+    coded: false,
+  },
+  {
+    number: 29,
+    title: "The \"otherwise stateless\" question",
+    provision: "1986 Order art. 6 and 1997 Act s.1",
+    url: "https://www.legislation.gov.uk/uksi/1986/948/article/6/made",
+    type: "foreign-law",
+    coded: false,
+  },
+  {
+    number: 30,
+    title: "Child born stateless in Hong Kong from 1983",
+    provision: "1981 Act Sch. 2 para. 2",
+    url: "https://www.legislation.gov.uk/ukpga/1981/61/schedule/2/enacted",
+    type: "foreign-law",
+    coded: false,
+  },
+  {
+    number: 31,
+    title: "Always stateless, registering from age ten",
+    provision: "1981 Act Sch. 2 para. 3",
+    url: "https://www.legislation.gov.uk/ukpga/1981/61/schedule/2/enacted",
+    type: "foreign-law",
+    coded: false,
+  },
+  {
+    number: 32,
+    title: "Registered as a minor, or naturalised, from 1983",
+    provision: "1981 Act ss.17(1) and 18(1)",
+    url: "https://www.legislation.gov.uk/ukpga/1981/61/section/17/enacted",
+    type: "choice",
+    coded: false,
+  },
+  {
+    number: 33,
+    title: "Deadline for Hong Kong applications",
+    provision: "1981 Act s.42(6), added by 1993 Order art. 3",
+    url: "https://www.legislation.gov.uk/uksi/1993/1795/article/3/made",
+    type: "automatic",
+    coded: false,
+  },
+  {
+    number: 34,
+    title: "BN(O) ends if BDTC status ends early",
+    provision: "1986 Order art. 4(3)",
+    url: "https://www.legislation.gov.uk/uksi/1986/948/article/4/made",
+    type: "automatic",
+    coded: false,
+  },
+];
+
+const byNumber = new Map(RULES.map((rule) => [rule.number, rule]));
+
+export function ruleByNumber(number: number): Rule {
+  const rule = byNumber.get(number);
+  if (!rule) throw new RangeError(`There is no rule ${number}`);
+  return rule;
+}

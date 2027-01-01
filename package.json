@@ -1,0 +1,18 @@
+{
+  "name": "nationality-machine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A rules engine for how British and Chinese law classed people tied to Hong Kong, 1 January 1949 to 1 July 1997.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}
